@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mohitkumar Gupta - Senior iOS Developer portfolio" />
+  <title>Mohitkumar Gupta | Senior iOS Developer</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #17252a;
+      --ink-soft: #31434b;
+      --muted: #5a6870;
+      --line: #dfe8e4;
+      --paper: #ffffff;
+      --bg: #f7faf8;
+      --gold: #f3c74a;
+      --gold-dark: #b47e16;
+      --teal: #2b8374;
+      --coral: #e46f5c;
+      --sky: #3f6e97;
+      --shadow: 0 18px 50px rgba(23, 37, 42, 0.12);
+      --shadow-soft: 0 10px 30px rgba(23, 37, 42, 0.08);
+      --radius: 8px;
+      --transition: 180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-nav {
+      align-items: center;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid rgba(223, 232, 228, 0.9);
+      display: flex;
+      height: 70px;
+      justify-content: space-between;
+      left: 0;
+      padding: 0 7%;
+      position: fixed;
+      right: 0;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      align-items: center;
+      display: inline-flex;
+      font-weight: 900;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      align-items: center;
+      background: var(--ink);
+      border-radius: 8px;
+      color: var(--gold);
+      display: inline-flex;
+      height: 40px;
+      justify-content: center;
+      width: 40px;
+    }
+
+    .brand span:last-child {
+      font-size: 18px;
+    }
+
+    .nav-links {
+      align-items: center;
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+    }
+
+    .nav-resume {
+      align-items: center;
+      background: var(--gold);
+      border-radius: 999px;
+      color: var(--ink) !important;
+      display: inline-flex;
+      gap: 8px;
+      padding: 9px 14px;
+    }
+
+    .menu-toggle {
+      align-items: center;
+      background: var(--ink);
+      border: 0;
+      border-radius: 8px;
+      color: var(--paper);
+      cursor: pointer;
+      display: none;
+      height: 42px;
+      justify-content: center;
+      width: 42px;
+    }
+
+    .hero {
+      background:
+        linear-gradient(160deg, rgba(243, 199, 74, 0.18) 0%, rgba(247, 250, 248, 0) 46%),
+        linear-gradient(180deg, var(--paper) 0%, var(--bg) 100%);
+      display: grid;
+      gap: 48px;
+      grid-template-columns: minmax(0, 0.96fr) minmax(360px, 1.04fr);
+      min-height: 92vh;
+      padding: 126px 7% 78px;
+      position: relative;
+    }
+
+    .hero:before {
+      background-image:
+        linear-gradient(rgba(23, 37, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 37, 42, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      content: "";
+      inset: 0;
+      pointer-events: none;
+      position: absolute;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 72%, transparent 100%);
+    }
+
+    .hero-copy,
+    .hero-media {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      align-items: center;
+      color: var(--gold-dark);
+      display: inline-flex;
+      font-size: 14px;
+      font-weight: 850;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow:before {
+      background: var(--gold);
+      border-radius: 999px;
+      content: "";
+      height: 10px;
+      width: 34px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 950;
+      line-height: 1.02;
+      margin-bottom: 18px;
+      max-width: 720px;
+    }
+
+    .hero h1 span {
+      color: var(--teal);
+    }
+
+    .hero-title {
+      color: var(--ink-soft);
+      font-size: 22px;
+      font-weight: 760;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      align-items: center;
+      border-radius: 999px;
+      display: inline-flex;
+      font-size: 14px;
+      font-weight: 850;
+      gap: 10px;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      box-shadow: 0 12px 28px rgba(23, 37, 42, 0.16);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 36px rgba(23, 37, 42, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-accent:hover {
+      background: #ffd85c;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: var(--paper);
+      transform: translateY(-2px);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-row a,
+    .footer-social a {
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      display: inline-flex;
+      height: 42px;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      width: 42px;
+    }
+
+    .social-row a:hover,
+    .footer-social a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .hero-media {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-scene {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+      min-height: 560px;
+      position: relative;
+      width: min(100%, 660px);
+    }
+
+    .portrait-orbit {
+      align-items: center;
+      aspect-ratio: 1;
+      background: rgba(243, 199, 74, 0.16);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 24px rgba(243, 199, 74, 0.12),
+        0 0 0 50px rgba(243, 199, 74, 0.07);
+      display: flex;
+      justify-content: center;
+      max-width: 520px;
+      position: relative;
+      width: 78%;
+    }
+
+    .portrait-photo-shell {
+      aspect-ratio: 1;
+      background: rgba(243, 199, 74, 0.35);
+      border-radius: 50%;
+      padding: 16px;
+      width: 92%;
+    }
+
+    .portrait-photo {
+      background: var(--gold);
+      border-radius: 50%;
+      height: 100%;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .portrait-photo img {
+      filter: grayscale(1) contrast(1.08);
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      transform: scale(1.32);
+      transform-origin: center 38%;
+      width: 100%;
+    }
+
+    .experience-badge {
+      align-items: center;
+      background: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      bottom: 76px;
+      box-shadow: 0 18px 40px rgba(23, 37, 42, 0.2);
+      color: var(--gold);
+      display: inline-flex;
+      font-size: 20px;
+      font-weight: 950;
+      gap: 10px;
+      line-height: 1;
+      padding: 18px 28px;
+      position: absolute;
+      right: 28px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .experience-badge i {
+      font-size: 20px;
+    }
+
+    section {
+      padding: 86px 7%;
+    }
+
+    .section-head {
+      margin: 0 auto 42px;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--gold-dark);
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .section-rule {
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      border-radius: 999px;
+      height: 4px;
+      margin: 18px auto 0;
+      width: 76px;
+    }
+
+    .about {
+      background: var(--paper);
+    }
+
+    .about-grid {
+      align-items: center;
+      display: grid;
+      gap: 48px;
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+
+    .stats-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card,
+    .skill-card,
+    .project-card,
+    .service-card,
+    .achievement-card,
+    .edu-card,
+    .contact-form {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-card {
+      min-height: 146px;
+      padding: 24px;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .stat-card strong {
+      color: var(--teal);
+      display: block;
+      font-size: 36px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      display: block;
+      font-size: 14px;
+    }
+
+    .about-copy h3 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .chip,
+    .skill-tag {
+      background: #edf6f2;
+      border: 1px solid #d7e8e1;
+      border-radius: 999px;
+      color: var(--ink);
+      display: inline-flex;
+      font-size: 13px;
+      font-weight: 760;
+      padding: 7px 11px;
+    }
+
+    .chip.accent,
+    .skill-tag.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .skills {
+      background: var(--bg);
+    }
+
+    .skills-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .skill-card {
+      padding: 24px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .skill-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .skill-title {
+      align-items: center;
+      display: flex;
+      font-size: 17px;
+      font-weight: 850;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .skill-title i {
+      color: var(--teal);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .experience {
+      background: var(--paper);
+    }
+
+    .timeline {
+      margin: 0 auto;
+      max-width: 980px;
+      position: relative;
+    }
+
+    .timeline:before {
+      background: linear-gradient(180deg, var(--gold), var(--teal));
+      border-radius: 999px;
+      content: "";
+      height: calc(100% - 16px);
+      left: 18px;
+      position: absolute;
+      top: 10px;
+      width: 4px;
+    }
+
+    .timeline-item {
+      margin-bottom: 28px;
+      padding-left: 58px;
+      position: relative;
+    }
+
+    .timeline-dot {
+      align-items: center;
+      background: var(--paper);
+      border: 4px solid var(--gold);
+      border-radius: 999px;
+      display: flex;
+      height: 40px;
+      justify-content: center;
+      left: 0;
+      position: absolute;
+      top: 8px;
+      width: 40px;
+      z-index: 1;
+    }
+
+    .timeline-dot i {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .timeline-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .timeline-card:hover {
+      box-shadow: var(--shadow-soft);
+      transform: translateX(4px);
+    }
+
+    .timeline-head {
+      align-items: flex-start;
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .timeline-head h3 {
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .period {
+      background: var(--ink);
+      border-radius: 999px;
+      color: var(--paper);
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 850;
+      padding: 7px 11px;
+      white-space: nowrap;
+    }
+
+    .role {
+      color: var(--gold-dark);
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+
+    .timeline-card ul {
+      color: var(--muted);
+      padding-left: 19px;
+    }
+
+    .timeline-card li {
+      margin-bottom: 8px;
+    }
+
+    .projects {
+      background: var(--bg);
+    }
+
+    .projects-grid,
+    .services-grid,
+    .achievements-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project-card,
+    .service-card,
+    .achievement-card {
+      padding: 24px;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .project-card:hover,
+    .service-card:hover,
+    .achievement-card:hover {
+      border-color: rgba(43, 131, 116, 0.4);
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .icon-square {
+      align-items: center;
+      background: #edf6f2;
+      border-radius: var(--radius);
+      color: var(--teal);
+      display: inline-flex;
+      font-size: 20px;
+      height: 48px;
+      justify-content: center;
+      margin-bottom: 18px;
+      width: 48px;
+    }
+
+    .project-card h3,
+    .service-card h3,
+    .achievement-card h3 {
+      font-size: 18px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .project-card p,
+    .service-card p,
+    .achievement-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-meta {
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 800;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+    }
+
+    .education {
+      background: var(--paper);
+    }
+
+    .edu-card {
+      align-items: flex-start;
+      display: flex;
+      gap: 18px;
+      margin: 0 auto;
+      max-width: 760px;
+      padding: 28px;
+    }
+
+    .edu-icon {
+      align-items: center;
+      background: var(--gold);
+      border-radius: var(--radius);
+      color: var(--ink);
+      display: flex;
+      flex: 0 0 auto;
+      font-size: 22px;
+      height: 56px;
+      justify-content: center;
+      width: 56px;
+    }
+
+    .edu-card h3 {
+      font-size: 21px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .edu-card p {
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .services {
+      background: var(--bg);
+    }
+
+    .achievements {
+      background: var(--paper);
+    }
+
+    .achievement-card {
+      align-items: flex-start;
+      display: flex;
+      gap: 16px;
+    }
+
+    .achievement-card .icon-square {
+      flex: 0 0 auto;
+      margin-bottom: 0;
+    }
+
+    .contact {
+      background:
+        linear-gradient(120deg, rgba(43, 131, 116, 0.1), rgba(243, 199, 74, 0.12)),
+        var(--bg);
+    }
+
+    .contact-grid {
+      align-items: start;
+      display: grid;
+      gap: 42px;
+      grid-template-columns: 0.88fr 1.12fr;
+    }
+
+    .contact-copy h3 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .contact-copy p {
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      align-items: center;
+      display: flex;
+      gap: 14px;
+    }
+
+    .contact-item i {
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--teal);
+      display: inline-flex;
+      height: 44px;
+      justify-content: center;
+      width: 44px;
+    }
+
+    .contact-item span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .contact-item a,
+    .contact-item strong {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 760;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-form {
+      padding: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    label {
+      color: var(--ink-soft);
+      display: block;
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 7px;
+    }
+
+    input,
+    textarea {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+      padding: 12px 13px;
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(43, 131, 116, 0.12);
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 34px 7%;
+      text-align: center;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    footer p {
+      color: #c9d7d2;
+      font-size: 14px;
+    }
+
+    .back-top {
+      align-items: center;
+      background: var(--gold);
+      border-radius: 999px;
+      bottom: 22px;
+      box-shadow: var(--shadow-soft);
+      color: var(--ink);
+      display: inline-flex;
+      height: 44px;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      position: fixed;
+      right: 22px;
+      text-decoration: none;
+      transform: translateY(8px);
+      transition: opacity var(--transition), transform var(--transition);
+      width: 44px;
+      z-index: 15;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 480ms ease, transform 480ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        gap: 34px;
+        min-height: auto;
+      }
+
+      .hero-copy {
+        max-width: 780px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .services-grid,
+      .achievements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .site-nav {
+        padding: 0 5%;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        align-items: stretch;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow-soft);
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        left: 0;
+        padding: 10px 5% 18px;
+        position: absolute;
+        right: 0;
+        top: 70px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links li:last-child {
+        border-bottom: 0;
+      }
+
+      .nav-links a {
+        display: flex;
+        padding: 12px 0;
+      }
+
+      .nav-resume {
+        justify-content: center;
+        margin-top: 8px;
+      }
+
+      .hero {
+        padding: 104px 5% 58px;
+      }
+
+      section {
+        padding: 68px 5%;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero-title {
+        font-size: 19px;
+      }
+
+      .section-head h2 {
+        font-size: 32px;
+      }
+
+      .timeline-head,
+      .edu-card,
+      .achievement-card {
+        flex-direction: column;
+      }
+
+      .period {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand span:last-child {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero-actions,
+      .social-row {
+        width: 100%;
+      }
+
+      .btn {
+        flex: 1 1 auto;
+        min-width: 150px;
+      }
+
+      .stats-grid,
+      .skills-grid,
+      .projects-grid,
+      .services-grid,
+      .achievements-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-scene {
+        min-height: 420px;
+        width: 100%;
+      }
+
+      .portrait-orbit {
+        width: 76%;
+      }
+
+      .experience-badge {
+        bottom: 34px;
+        font-size: 16px;
+        left: 50%;
+        padding: 15px 20px;
+        right: auto;
+        transform: translateX(-50%);
+      }
+
+      .timeline {
+        padding-left: 0;
+      }
+
+      .timeline:before {
+        left: 14px;
+      }
+
+      .timeline-item {
+        padding-left: 48px;
+      }
+
+      .timeline-dot {
+        height: 32px;
+        width: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a class="brand" href="#home" aria-label="Mohitkumar Gupta home">
+      <span class="brand-mark">MG</span>
+      <span>Mohitkumar Gupta</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-resume" href="assets/Mohitkumar_Gupta_Resume.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i>Resume</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Mumbai based iOS engineer</p>
+        <h1>Hi, I'm <span>Mohitkumar Gupta</span></h1>
+        <p class="hero-title">Senior iOS Developer building scalable SwiftUI, Combine, UIKit, and Redux powered apps.</p>
+        <p class="hero-desc">I bring 5+ years of production iOS experience across banking, loyalty, offers, analytics, API integration, state management, and high-coverage test suites. My work focuses on clean architecture, performance, maintainability, and smooth cross-version delivery.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Hire Me</a>
+          <a class="btn btn-accent" href="#experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>View Work</a>
+          <a class="btn btn-ghost" href="assets/Mohitkumar_Gupta_Resume.pdf" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Resume</a>
+        </div>
+        <div class="social-row" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/mohitkumar-gupta-657b76193/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://github.com/mohit1039" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a href="mailto:mohitkumar.j.gupta@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+          <a href="tel:+918097276591" aria-label="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="portrait-scene" aria-label="Mohitkumar Gupta portrait with experience badge">
+          <div class="portrait-orbit">
+            <div class="portrait-photo-shell">
+              <div class="portrait-photo">
+                <img src="assets/mohit-portrait.jpg" alt="Mohitkumar Gupta" />
+              </div>
+            </div>
+          </div>
+          <div class="experience-badge">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <span>5+ Years Experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-head">
+        <p class="section-kicker">Get to know me</p>
+        <h2>About Me</h2>
+        <p>Developer profile shaped by shipped features, measurable product outcomes, and maintainable architecture.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="about-grid">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <strong>5+</strong>
+            <span>years building production iOS apps</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong>40+</strong>
+            <span>features delivered across banking and loyalty domains</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong>90%</strong>
+            <span>unit and UI test coverage maintained on key codebases</span>
+          </div>
+          <div class="stat-card reveal">
+            <strong>50%</strong>
+            <span>production defect reduction through quality practices</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <h3>I design iOS codebases that product teams can keep moving.</h3>
+          <p>I have worked on large scale mobile products at Globant and Capgemini, including HSBC North Star and Global McDonald's Application modules for offers and loyalty. My work spans SwiftUI screens, UIKit interoperability, Combine pipelines, REST API integration, deep link navigation, analytics tagging, local and push notifications, and XCTest based validation.</p>
+          <p>I am comfortable modernizing legacy app areas while keeping backward compatibility intact. I care about readable state flow, clear boundaries, measurable performance, and release quality that survives real user traffic.</p>
+          <div class="chips">
+            <span class="chip accent">SwiftUI</span>
+            <span class="chip">Combine</span>
+            <span class="chip">UIKit</span>
+            <span class="chip">MVVM</span>
+            <span class="chip">VIPER</span>
+            <span class="chip">Redux</span>
+            <span class="chip">XCTest</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="section-head">
+        <p class="section-kicker">What I know</p>
+        <h2>Skills & Technologies</h2>
+        <p>A practical toolset for native iOS delivery, observability, data integration, and collaborative engineering.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-title"><i class="fa-brands fa-apple" aria-hidden="true"></i>iOS Engineering</div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Swift</span>
+            <span class="skill-tag primary">SwiftUI</span>
+            <span class="skill-tag primary">UIKit</span>
+            <span class="skill-tag">Combine</span>
+            <span class="skill-tag">UserNotifications</span>
+            <span class="skill-tag">CoreData</span>
+            <span class="skill-tag">Realm</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-title"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Architecture</div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">MVVM</span>
+            <span class="skill-tag">VIPER</span>
+            <span class="skill-tag">Redux</span>
+            <span class="skill-tag">SOLID</span>
+            <span class="skill-tag">State Management</span>
+            <span class="skill-tag">Deep Links</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-title"><i class="fa-solid fa-plug" aria-hidden="true"></i>APIs & Data</div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">REST API</span>
+            <span class="skill-tag">URLSession</span>
+            <span class="skill-tag">GraphQL</span>
+            <span class="skill-tag">Caching</span>
+            <span class="skill-tag">Firebase</span>
+            <span class="skill-tag">Real-time Updates</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-title"><i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i>Quality</div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">XCTest</span>
+            <span class="skill-tag">UITestCase</span>
+            <span class="skill-tag">Quick</span>
+            <span class="skill-tag">Nimble</span>
+            <span class="skill-tag">Crashlytics</span>
+            <span class="skill-tag">Performance</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Analytics</div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Tealium</span>
+            <span class="skill-tag">Firebase Analytics</span>
+            <span class="skill-tag">New Relic</span>
+            <span class="skill-tag">mParticle</span>
+            <span class="skill-tag">AppDynamics</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-title"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Tools & Collaboration</div>
+          <div class="skill-tags">
+            <span class="skill-tag primary">Xcode</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Copilot</span>
+            <span class="skill-tag">GenUI</span>
+            <span class="skill-tag">Teamwork</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="section-head">
+        <p class="section-kicker">My journey</p>
+        <h2>Work Experience</h2>
+        <p>Recent roles focused on scalable iOS architecture, product features, analytics, and quality.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-dot"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <div>
+                <h3>Globant - HSBC North Star</h3>
+                <p class="role">SSr. iOS Developer | Pune, India</p>
+              </div>
+              <span class="period">July 2024 - Present</span>
+            </div>
+            <ul>
+              <li>Delivered 10+ production features using SwiftUI, Combine, and Redux, improving state handling and increasing user engagement by 15%.</li>
+              <li>Designed a backward-compatible plugin that increased feature adoption by 25% across legacy and modern iOS architectures.</li>
+              <li>Integrated REST APIs with URLSession and advanced caching for faster retrieval and responsive real-time updates.</li>
+              <li>Implemented messaging-based and deep link navigation for dynamic routing and smoother in-app flows.</li>
+              <li>Maintained unit and UI test coverage above 90% with XCTest, reducing production defects by 50%.</li>
+              <li>Integrated Tealium tagging for real-time analytics and data-driven product decisions.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-dot"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div>
+          <div class="timeline-card">
+            <div class="timeline-head">
+              <div>
+                <h3>Capgemini - Global McDonald's Application</h3>
+                <p class="role">Associate Consultant, iOS Developer | Mumbai, India</p>
+              </div>
+              <span class="period">Feb 2021 - June 2024</span>
+            </div>
+            <ul>
+              <li>Developed 30+ features across offers and loyalty modules using SwiftUI and Combine for five regional configurations.</li>
+              <li>Redesigned app architecture with MVVM, SwiftUI, Combine, and design patterns to improve scalability and maintainability.</li>
+              <li>Applied SOLID principles to improve code readability and long-term development efficiency.</li>
+              <li>Built backend data flows with URLSession to deliver instantaneous updates and better app responsiveness.</li>
+              <li>Implemented deep links, local notifications, and push notifications with UserNotifications to lift engagement and retention.</li>
+              <li>Raised unit test coverage from 50% to 80% using XCTest, reducing production bugs by 35%.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="section-head">
+        <p class="section-kicker">Product work</p>
+        <h2>Featured Work</h2>
+        <p>Representative portfolio areas adapted from the resume, with confidential client details kept appropriately high level.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-building-shield" aria-hidden="true"></i></div>
+          <h3>HSBC North Star</h3>
+          <p>Banking features built with SwiftUI, Combine, Redux state handling, REST APIs, caching, deep links, and Tealium analytics.</p>
+          <div class="project-meta">
+            <span>SwiftUI</span>
+            <span>Redux</span>
+            <span>Tealium</span>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-tags" aria-hidden="true"></i></div>
+          <h3>Offers & Loyalty Modules</h3>
+          <p>Feature delivery for regional loyalty experiences, notification flows, deep links, and responsive backend data updates.</p>
+          <div class="project-meta">
+            <span>Combine</span>
+            <span>MVVM</span>
+            <span>UserNotifications</span>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div>
+          <h3>Architecture Modernization</h3>
+          <p>Backward-compatible plugin work and architecture improvements that supported both legacy and modern iOS app areas.</p>
+          <div class="project-meta">
+            <span>UIKit</span>
+            <span>SwiftUI</span>
+            <span>SOLID</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="section-head">
+        <p class="section-kicker">Academic background</p>
+        <h2>Education</h2>
+        <p>Formal computer science foundation supporting practical mobile engineering work.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+        <div>
+          <h3>University of Mumbai</h3>
+          <p>B.E. in Computer Science</p>
+          <p>Mumbai, India | Graduated Oct 2020</p>
+          <span class="chip accent">CGPA: 7.58</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-head">
+        <p class="section-kicker">What I offer</p>
+        <h2>Services</h2>
+        <p>Areas where I can help product teams ship and stabilize native iOS experiences.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="icon-square"><i class="fa-brands fa-apple" aria-hidden="true"></i></div>
+          <h3>Native iOS Development</h3>
+          <p>Swift, SwiftUI, UIKit, Combine, and clean UI flows for production mobile apps.</p>
+        </article>
+        <article class="service-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+          <h3>Architecture & Refactoring</h3>
+          <p>MVVM, VIPER, Redux, SOLID, modular boundaries, and maintainable app structure.</p>
+        </article>
+        <article class="service-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i></div>
+          <h3>API Integration</h3>
+          <p>REST, GraphQL, URLSession, caching, data pipelines, and real-time app updates.</p>
+        </article>
+        <article class="service-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-route" aria-hidden="true"></i></div>
+          <h3>Navigation & Engagement</h3>
+          <p>Deep links, messaging-based routing, local notifications, and push notifications.</p>
+        </article>
+        <article class="service-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
+          <h3>Analytics Instrumentation</h3>
+          <p>Tealium, Firebase Analytics, Crashlytics, mParticle, AppDynamics, and New Relic.</p>
+        </article>
+        <article class="service-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-check-double" aria-hidden="true"></i></div>
+          <h3>Testing & Release Quality</h3>
+          <p>XCTest, UI tests, Quick, Nimble, coverage improvements, and production defect reduction.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="achievements" id="achievements">
+      <div class="section-head">
+        <p class="section-kicker">Impact</p>
+        <h2>Selected Achievements</h2>
+        <p>Resume-backed outcomes that show delivery speed, quality, and product impact.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="achievements-grid">
+        <article class="achievement-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></div>
+          <div>
+            <h3>15% engagement lift</h3>
+            <p>Improved state handling and feature delivery on HSBC North Star.</p>
+          </div>
+        </article>
+        <article class="achievement-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></div>
+          <div>
+            <h3>25% adoption boost</h3>
+            <p>Designed a backward-compatible plugin spanning legacy and modern iOS areas.</p>
+          </div>
+        </article>
+        <article class="achievement-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+          <div>
+            <h3>40% faster delivery</h3>
+            <p>Used GenAI and GenUI workflows to streamline development and release cadence.</p>
+          </div>
+        </article>
+        <article class="achievement-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-bug-slash" aria-hidden="true"></i></div>
+          <div>
+            <h3>50% fewer defects</h3>
+            <p>Maintained strong XCTest and UI test coverage on production codebases.</p>
+          </div>
+        </article>
+        <article class="achievement-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-flask" aria-hidden="true"></i></div>
+          <div>
+            <h3>50% to 80% coverage</h3>
+            <p>Raised test coverage in Capgemini iOS work, reducing production bugs by 35%.</p>
+          </div>
+        </article>
+        <article class="achievement-card reveal">
+          <div class="icon-square"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+          <div>
+            <h3>30+ loyalty features</h3>
+            <p>Built offer and loyalty modules across five regional configurations.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-head">
+        <p class="section-kicker">Get in touch</p>
+        <h2>Contact Me</h2>
+        <p>For opportunities, collaborations, or iOS product work, reach out anytime.</p>
+        <div class="section-rule"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-copy">
+          <h3>Let us build reliable iOS experiences.</h3>
+          <p>I am open to senior iOS roles and product teams that value maintainable architecture, thoughtful UI delivery, testing, and measurable product outcomes.</p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <div>
+                <span>Email</span>
+                <a href="mailto:mohitkumar.j.gupta@gmail.com">mohitkumar.j.gupta@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <div>
+                <span>Phone</span>
+                <a href="tel:+918097276591">+91 8097276591</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <div>
+                <span>Location</span>
+                <strong>Mumbai, India</strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              <div>
+                <span>LinkedIn</span>
+                <a href="https://www.linkedin.com/in/mohitkumar-gupta-657b76193/" target="_blank" rel="noopener">linkedin.com/in/mohitkumar-gupta-657b76193</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <div>
+                <span>GitHub</span>
+                <a href="https://github.com/mohit1039" target="_blank" rel="noopener">github.com/mohit1039</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="John Doe" />
+            </div>
+            <div class="form-field">
+              <label for="email">Your Email</label>
+              <input id="email" name="email" type="email" placeholder="john@example.com" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="iOS opportunity" />
+          </div>
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about the role, project, or collaboration."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Send Message</button>
+          <p class="form-note">This opens a pre-filled email to Mohitkumar Gupta.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-social" aria-label="Footer social links">
+      <a href="https://www.linkedin.com/in/mohitkumar-gupta-657b76193/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      <a href="https://github.com/mohit1039" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+      <a href="mailto:mohitkumar.j.gupta@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    </div>
+    <p>Designed and built for Mohitkumar Gupta.</p>
+    <p>2026 All rights reserved.</p>
+  </footer>
+
+  <a href="#home" class="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navAnchors.forEach((anchor) => {
+      anchor.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const backTop = document.querySelector(".back-top");
+    const setActiveLink = () => {
+      let current = "home";
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 110) {
+          current = section.id;
+        }
+      });
+      navAnchors.forEach((anchor) => {
+        anchor.classList.toggle("active", anchor.getAttribute("href") === `#${current}`);
+      });
+      backTop.classList.toggle("visible", window.scrollY > 520);
+    };
+    window.addEventListener("scroll", setActiveLink, { passive: true });
+    setActiveLink();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    document.getElementById("contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const fields = form.elements;
+      const name = fields.name.value.trim();
+      const email = fields.email.value.trim();
+      const subject = fields.subject.value.trim() || "Portfolio enquiry";
+      const message = fields.message.value.trim();
+      const body = [
+        name ? `From: ${name}` : "",
+        email ? `Email: ${email}` : "",
+        "",
+        message,
+      ].filter(Boolean).join("\n");
+      const url = `mailto:mohitkumar.j.gupta@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>
